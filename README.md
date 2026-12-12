@@ -18,10 +18,10 @@ Each release holds one wheel per Python version and platform:
 - Windows AMD64
 
 Install a wheel with pip by passing the URL of the wheel for your Python
-version and platform. For example, Python 3.13 on Linux with cyipopt 1.7.0:
+version and platform. For example, Python 3.13 on Linux with cyipopt 1.8.0:
 
 ```bash
-python -m pip install https://github.com/nardi/cyipopt-wheels/releases/download/v1.7.0/cyipopt-1.7.0-cp313-cp313-manylinux_2_28_x86_64.whl
+python -m pip install https://github.com/nardi/cyipopt-wheels/releases/download/v1.8.0/cyipopt-1.8.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
 ```
 
 ## Build steps
