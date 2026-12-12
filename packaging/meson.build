@@ -1,7 +1,8 @@
+# The build replaces this placeholder with the version of the sdist, see `scripts/write_version.py`.
 project(
   'cyipopt',
   'c',
-  version: '1.7.0',
+  version: '0.0.0',
   meson_version: '>=1.8',
   default_options: ['c_std=c11', 'buildtype=release', 'b_ndebug=if-release'],
 )

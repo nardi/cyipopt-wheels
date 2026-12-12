@@ -89,6 +89,8 @@ runs:
         cp "${GITHUB_WORKSPACE}/packaging/pyproject.toml" "${source_directory}/pyproject.toml"
         cp "${GITHUB_WORKSPACE}/packaging/meson.build" "${source_directory}/meson.build"
         cp "${GITHUB_WORKSPACE}/packaging/cyipopt.meson.build" "${source_directory}/cyipopt/meson.build"
+        # The wheel metadata and the Meson project must name the requested version.
+        python "${GITHUB_WORKSPACE}/scripts/write_version.py" "${CYIPOPT_VERSION}" "${source_directory}"
         python "${GITHUB_WORKSPACE}/scripts/forward_blas_to_openblas.py" \
           "${source_directory}/cyipopt/__init__.py"
 

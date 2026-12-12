@@ -11,7 +11,8 @@ build-backend = "mesonpy"
 
 [project]
 name = "cyipopt"
-version = "1.7.0"
+# The build replaces this placeholder with the version of the sdist, see `scripts/write_version.py`.
+version = "0.0.0"
 description = "A Cython wrapper to the IPOPT optimization package"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26.4"]

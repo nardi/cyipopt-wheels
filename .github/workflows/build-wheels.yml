@@ -172,6 +172,25 @@ jobs:
           echo "VALIDATION_PYTHON=${validation_python}" >> "${GITHUB_ENV}"
 
       # The script runs from outside the checkout, so only the installed package is imported.
+      # The installed metadata must name the release version, so a wheel built with the wrong
+      # version fails here instead of reaching the release.
+      - name: Check the version of the installed cyipopt
+        env:
+          EXPECTED_VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd "${RUNNER_TEMP}"
+          "${VALIDATION_PYTHON}" -c '
+          import importlib.metadata
+          import os
+
+          installed_version = importlib.metadata.version("cyipopt")
+          expected_version = os.environ["EXPECTED_VERSION"]
+          if installed_version != expected_version:
+              raise SystemExit(f"Installed cyipopt {installed_version} is not {expected_version}.")
+          print(f"Installed cyipopt {installed_version}.")
+          '
+
       - name: Solve a test problem with the installed cyipopt
         run: |
           set -euo pipefail
