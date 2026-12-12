@@ -1,0 +1,75 @@
+# Lets Meson fetch meson-jll 0.1.1 when it is not on PATH. The sections
+# named meson-jll below it hold the lock, which meson-jll writes itself.
+[wrap-file]
+directory = meson-jll-wrap-0.1.1
+source_url = https://github.com/nardi/meson-jll/releases/download/v0.1.1/meson-jll-wrap.tar.gz
+source_filename = meson-jll-wrap-0.1.1.tar.gz
+source_hash = 3041d201587eb175a8c66dec5f4f74e252f879cdf6cee0751b46bd6fdb8235e4
+
+[provide]
+program_names = meson-jll
+
+[meson-jll]
+# Written by meson-jll v0.1.1
+format = 1
+
+[meson-jll.roots]
+ASL = 0.1.5+0
+CompilerSupportLibraries = 1.5.7+0
+Hwloc = 2.15.0+3
+Ipopt = 300.1400.2000+1
+Libiconv = 1.18.0+0
+METIS = 5.1.4+0
+MUMPS_seq = 500.900.100+0
+OpenBLAS32 = 0.3.30+1
+SPRAL = 2025.9.18+1
+XML2 = 2.15.4+0
+Xorg_libpciaccess = 0.19.0+0
+Zlib = 1.4.0+0
+libblastrampoline = 5.16.0+0
+
+[meson-jll.package.ASL]
+version = 0.1.5+0
+
+[meson-jll.package.CompilerSupportLibraries]
+version = 1.5.7+0
+
+[meson-jll.package.Hwloc]
+version = 2.15.0+3
+dependencies = Xorg_libpciaccess, XML2
+
+[meson-jll.package.Ipopt]
+version = 300.1400.2000+1
+dependencies = ASL, CompilerSupportLibraries, MUMPS_seq, SPRAL, libblastrampoline
+
+[meson-jll.package.Libiconv]
+version = 1.18.0+0
+
+[meson-jll.package.METIS]
+version = 5.1.4+0
+
+[meson-jll.package.MUMPS_seq]
+version = 500.900.100+0
+dependencies = libblastrampoline, METIS, CompilerSupportLibraries
+
+[meson-jll.package.OpenBLAS32]
+version = 0.3.30+1
+dependencies = CompilerSupportLibraries
+
+[meson-jll.package.SPRAL]
+version = 2025.9.18+1
+dependencies = libblastrampoline, Hwloc, CompilerSupportLibraries, METIS
+
+[meson-jll.package.XML2]
+version = 2.15.4+0
+dependencies = Zlib, Libiconv
+
+[meson-jll.package.Xorg_libpciaccess]
+version = 0.19.0+0
+dependencies = Zlib
+
+[meson-jll.package.Zlib]
+version = 1.4.0+0
+
+[meson-jll.package.libblastrampoline]
+version = 5.16.0+0

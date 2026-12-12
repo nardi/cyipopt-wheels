@@ -56,8 +56,6 @@ runs:
 
     # The sdist keeps its own sources, and the packaging files replace its build
     # configuration. The wraps of the JLL packages go into `subprojects`, which Meson reads.
-    # The versions are pinned, and the repositories are named directly, because a name lookup
-    # goes through the GitHub API, which the runners exhaust.
     - name: Prepare the sdist
       shell: bash
       env:
@@ -94,12 +92,14 @@ runs:
         python "${GITHUB_WORKSPACE}/scripts/forward_blas_to_openblas.py" \
           "${source_directory}/cyipopt/__init__.py"
 
+        # The lock file pins every JLL package of the build, including the dependencies of Ipopt.
+        # `meson-jll sync` writes the wraps from it, so the versions do not change between builds.
+        mkdir -p "${source_directory}/subprojects"
+        cp "${GITHUB_WORKSPACE}/packaging/meson-jll.lock.wrap" \
+          "${source_directory}/subprojects/meson-jll.lock.wrap"
         (
           cd "${source_directory}"
-          "${MESON_JLL_EXECUTABLE}" install Ipopt 300.1400.2000+1 \
-            --url https://github.com/JuliaBinaryWrappers/Ipopt_jll.jl
-          "${MESON_JLL_EXECUTABLE}" install OpenBLAS32 0.3.30+1 \
-            --url https://github.com/JuliaBinaryWrappers/OpenBLAS32_jll.jl
+          "${MESON_JLL_EXECUTABLE}" sync
         )
 
     # The wheel is built from the prepared sdist, so it never links against a binary wheel
